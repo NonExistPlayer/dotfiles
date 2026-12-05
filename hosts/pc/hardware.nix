@@ -14,8 +14,8 @@
   hardware.nvidia = {
     open = false;
     modesetting.enable = true;
+    branch = "stable";
     powerManagement.enable = false;
-    package = pkgs.linuxPackages_latest.nvidiaPackages.legacy_580;
   };
   services.xserver.videoDrivers = [ "nvidia" ];
 
