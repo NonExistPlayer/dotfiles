@@ -29,12 +29,15 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-  hardware.graphics.extraPackages = with pkgs; [ intel-media-driver ];
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+
+    extraPackages = with pkgs; [
+      mesa
+      intel-media-driver
+    ];
+  };
 
   environment.systemPackages = with pkgs; [ brightnessctl ];
-
-  hardware.opengl = {
-    enable = true;
-    driSupport32Bit = true;
-  };
 }
