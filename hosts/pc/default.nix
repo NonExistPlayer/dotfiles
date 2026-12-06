@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports =
@@ -32,8 +32,8 @@
     users.nonex = {
       imports = [
 	../../home/nonex
-	../../home/nonex/steam.nix
 	../../home/nonex/telegram.nix
+	../../home/nonex/steam.nix
       ];
     };
   };

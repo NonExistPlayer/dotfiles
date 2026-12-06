@@ -7,7 +7,7 @@
       "${pkgs.telegram-desktop}/share/applications/org.telegram.desktop.desktop"
   ];
 
-  programs.waybar.settings.bar."niri/workspace".format-icons."chat" = "";
+  programs.waybar.settings.bar."niri/workspaces".format-icons."chat" = "";
 
   wayland.windowManager.niri.extraConfig = ''
     workspace "chat"
