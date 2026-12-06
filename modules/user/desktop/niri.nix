@@ -3,14 +3,24 @@
 {
   wayland.windowManager.niri.enable = true;
 
-  xdg.configFile = {
-    "niri/config.kdl".source = ../../../config/niri/config.kdl;
-    "niri/animations.kdl".source = ../../../config/niri/animations.kdl;
-    "niri/binds.kdl".source = ../../../config/niri/binds.kdl;
-    "niri/input.kdl".source = ../../../config/niri/input.kdl;
-    "niri/layout.kdl".source = ../../../config/niri/layout.kdl;
-    "niri/vicinae.kdl".source = ../../../config/niri/vicinae.kdl;
-    "niri/winrules.kdl".source = ../../../config/niri/winrules.kdl;
+  wayland.windowManager.niri.extraConfig = ''
+    include "${../../../config/niri/input.kdl}"
+    include "${../../../config/niri/layout.kdl}"
+    include "${../../../config/niri/winrules.kdl}"
+    include "${../../../config/niri/binds.kdl}"
+  '';
+
+  wayland.windowManager.niri.settings = {
+    _children = [
+      { workspace._args = ["browser"]; }
+      { workspace._args = ["main"]; }
+      { workspace._args = ["games"]; }
+      { workspace._args = ["chat"]; }
+    ];
+
+    prefer-no-csd = {};
+
+    screenshot-path = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
   };
 
   home.packages = with pkgs; [
