@@ -41,7 +41,7 @@
     extraSpecialArgs = {
       inherit inputs;
     };
-    users.nonex = import ../../home/nonex.nix;
+    users.nonex = import ../../home/nonex;
   };
 
 

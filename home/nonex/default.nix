@@ -1,13 +1,12 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, osConfig, ... }:
 
 let
   zen = inputs.zen-browser.packages.${pkgs.system}.default;
-  happ = pkgs.callPackage "${inputs.happ}/happ.nix" {};
 in
 {
   imports =
     [
-       ../modules/user
+       ../../modules/user
     ];
 
   home.username = "nonex";
@@ -19,26 +18,27 @@ in
 
   # My packages that I need but not belong to my dotfiles/ricing
   home.packages = with pkgs; [
-    telegram-desktop
     zen
     vlc
     kdePackages.kdenlive
-    steam
     srb2
   ];
 
   xdg.autostart = {
     enable = true;
     entries = 
-    [
-      "${zen}/share/applications/zen.desktop"
-      "${pkgs.telegram-desktop}/share/applications/org.telegram.desktop.desktop"
-      "${pkgs.steam}/share/applications/steam.desktop"
-      "${happ}/share/applications/Happ.desktop"
+    lib.mkMerge [
+      [
+	"${zen}/share/applications/zen.desktop"
+      ]
+
+      (lib.mkIf osConfig.services.happ.enable [
+	  "${osConfig.services.happ.package}/share/applications/Happ.desktop"
+      ])
     ];
   };
 
-  xdg.configFile."niri/personal.kdl".text = ''
+  wayland.windowManager.niri.extraConfig = ''
     input {
       keyboard {
 	xkb {
@@ -53,27 +53,6 @@ in
 
       open-maximized true
       open-on-workspace "browser"
-    }
-
-    window-rule {
-      match app-id="steam"
-
-      open-maximized true
-      open-on-workspace "games"
-    }
-
-    window-rule {
-      match app-id="steam"
-      exclude title="Steam"
-
-      open-floating true
-    }
-
-    window-rule {
-      match app-id="org.telegram.desktop"
-      
-      open-maximized true
-      open-on-workspace "chat"
     }
   '';
 
