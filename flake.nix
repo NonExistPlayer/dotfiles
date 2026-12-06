@@ -25,12 +25,14 @@
          system = "x86_64-linux";
          specialArgs = { inherit inputs; };
          modules = [
+	   inputs.home-manager.nixosModules.home-manager
+
+	   inputs.happ.nixosModules.default
+
 	   ./hosts/laptop
 	   ./modules/system
-	   ./modules/system/happ.nix
-	   inputs.home-manager.nixosModules.home-manager
-	   inputs.happ.nixosModules.default
-	   inputs.spyland.nixosModules.default
+	   ./modules/system/pipewire.nix
+	   ./modules/system/polkit.nix
          ];
        };
     nixosConfigurations.pc =
@@ -38,12 +40,17 @@
          system = "x86_64-linux";
          specialArgs = { inherit inputs; };
          modules = [
+	   inputs.home-manager.nixosModules.home-manager
+
+	   inputs.happ.nixosModules.default
+	   inputs.spyland.nixosModules.default
+
 	   ./hosts/pc
 	   ./modules/system
 	   ./modules/system/happ.nix
-	   inputs.home-manager.nixosModules.home-manager
-	   inputs.happ.nixosModules.default
-	   inputs.spyland.nixosModules.default
+	   ./modules/system/pipewire.nix
+	   ./modules/system/polkit.nix
+	   ./modules/system/spyland.nix
          ];
        };
   };
