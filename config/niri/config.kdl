@@ -3,11 +3,6 @@ include "layout.kdl"
 include "winrules.kdl"
 include "binds.kdl"
 
-include optional=true "animations.kdl"
-include optional=true "vicinae.kdl"
-include optional=true "ignis.kdl"
-include optional=true "personal.kdl"
-
 workspace "browser"
 workspace "main"
 workspace "games"

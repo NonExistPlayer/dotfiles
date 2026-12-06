@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  wayland.windowManager.niri.enable = true;
+
   xdg.configFile = {
     "niri/config.kdl".source = ../../../config/niri/config.kdl;
     "niri/animations.kdl".source = ../../../config/niri/animations.kdl;
@@ -11,7 +13,13 @@
     "niri/winrules.kdl".source = ../../../config/niri/winrules.kdl;
   };
 
-  home.packages = with pkgs; [ xwayland-satellite ];
+  home.packages = with pkgs; [
+    xwayland-satellite
+    nerd-fonts.fira-code
+    nerd-fonts.droid-sans-mono
+  ];
+
+  fonts.fontconfig.enable = true;
 
   home.pointerCursor = {
     enable = true;
