@@ -29,10 +29,13 @@
     extraSpecialArgs = {
       inherit inputs;
     };
-    users.nonex =
-      import ../../home/nonex
-      // import ../../home/nonex/steam.nix
-      // import ../../home/nonex/telegram.nix;
+    users.nonex = {
+      imports = [
+	../../home/nonex
+	../../home/nonex/steam.nix
+	../../home/nonex/telegram.nix
+      ];
+    };
   };
 
   environment.systemPackages = with pkgs; [
