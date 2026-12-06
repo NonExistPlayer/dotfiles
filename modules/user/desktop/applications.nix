@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 {
-  programs.vicinae.enable = true;
-
   home.packages = with pkgs; [
     polkit_gnome
 
