@@ -14,8 +14,6 @@
     _children = [
       { workspace._args = ["browser"]; }
       { workspace._args = ["main"]; }
-      { workspace._args = ["games"]; }
-      { workspace._args = ["chat"]; }
     ];
 
     prefer-no-csd = {};

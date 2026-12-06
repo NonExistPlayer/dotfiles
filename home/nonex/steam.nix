@@ -5,7 +5,11 @@
 
   xdg.autoStart.entires = [ "${pkgs.steam}/share/applications/steam.desktop" ];
 
+  programs.waybar.settings.bar."niri/workspace".format-icons."games" = "";
+
   wayland.windowManager.niri.extraConfig = ''
+    workspace "games"
+
     window-rule {
       match app-id="steam"
 
