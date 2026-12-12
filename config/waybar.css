@@ -1,0 +1,42 @@
+* {
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    border: 4px solid #7fc8ff;
+}
+
+#workspaces button {
+    background: transparent;
+}
+
+#workspaces button.active {
+    border-bottom: 4px solid;
+}
+
+#mode, #clock, #language, #battery {
+    padding: 0 10px;
+    margin: 4px 5px;
+    border-radius: 5px;
+}
+
+.modules-right #battery {
+    margin-right: 0;
+}
+
+.modules-right #clock {
+    margin-left: 0;
+}
+
+#battery.charging {
+    background-color: green;
+}
+
+#battery.discharging {
+    background-color: grey;
+}
+
+#battery.discharging-warning, #battery.discharging-critical {
+    background-color: red;
+}

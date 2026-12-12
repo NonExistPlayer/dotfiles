@@ -9,6 +9,10 @@
       layer = "top";
       position = "bottom";
 
+      margin-left = 12;
+      margin-right = 12;
+      margin-bottom = 6;
+
       modules-left = [ "niri/workspaces" ];
       modules-center = [ "niri/window" ];
       modules-right = [ "battery" "niri/language" "clock" ];
@@ -21,6 +25,15 @@
 	  "main" = "";
 	};
       };
+      "battery" = {
+	format = "{icon}  {capacity}%";
+	format-icons = {
+          default = ["󰂎" "󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹"];
+          charging = ["󰢟" "󰢜" "󰂆" "󰂇" "󰂈" "󰢝" "󰂉" "󰢞" "󰂊" "󰂋" "󰂅"];
+	};
+      };
     };
   };
+
+  xdg.configFile."waybar/style.css".source = ../../../config/waybar.css;
 }
